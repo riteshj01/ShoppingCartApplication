@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::title},~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>View Product</title>
+</head>
+<body>
+<section>
+    <div class="container-fluid p-5 mt-5">
+        <div class="card">
+            <div class="card-header text-center">
+                <p class="fs-4">View Users
+                </p>
+
+            </div>
+            <th:block th:if="${session.regMsg}">
+                <p class="text-danger text-center">[[${session.regMsg}]]</p>
+                <th:block th:text="${@userDtlService.removeSession()}"></th:block>
+
+            </th:block>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th scope="col">S.No.</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Profile</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Mobile No.</th>
+                        <th scope="col">Address</th>
+
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u,c:${users}">
+                        <th scope="row">[[${c.count}]]</th>
+                        <td>[[${u.name}]]</td>
+                        <td><img width="50px" height="50px" th:src="@{'/img/profile_img/'+${u.image}}"></td>
+                        <td>[[${u.email}]]</td>
+                        <td>[[${u.mobileNumber}]]</td>
+                        <td>[[${u.address}]]</td>
+                        <td>[[${u.enabled}]]</td>
+                        <td><a  th:href="@{'/admin/updateStatus?status=true&id='+${u.id}}" class="btn btn-primary btn-sm">Active</a>
+                            <a th:href="@{'/admin/updateStatus?status=false&id='+${u.id}}" class="btn btn-danger btn-sm m-2 ">InActive</a>
+                        </td>
+
+
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+</body>
+</html>

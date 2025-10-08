@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::title},~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<section>
+    <div class="container m-3 p-5">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card">
+                    <div class="card-header text-center fs-4">Update Product</div>
+                    <th:block th:if="${session.productMsg}">
+                        <p class="text-danger text-center">[[${session.productMsg}]]</p>
+                        <th:block th:text="${@productService.removeSession()}"></th:block>
+
+                    </th:block>
+                    <div class="card-body">
+                        <form action="/admin/editProduct" method="post"  enctype="multipart/form-data">
+                            <input type="hidden" name="id" th:value="${products.id}">
+                            <div class="mb-3">
+                                <label>Enter Title</label><input th:value="${products.title}" class="form-control" name="title" type="text">
+                            </div>
+                            <div class="mb-3">
+                                <label>Enter Description</label><textarea  name="description" rows="3" cols="" class="form-control">[[${products.description}]]</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label>Category</label><select class="form-control" name="category" type="text">
+                                <option>[[${products.category}]]</option>
+                                <option th:each="c:${categories}">[[${c.name}]]</option>
+                            </select>
+                                <div class="mb-3">
+                                    <label>Price</label><input th:value="${products.price}" class="form-control" name="price" type="text">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="mb-3 col">
+                                    <label>Discount</label> <input type="number" name="discount"
+                                                                   th:value="${products.discount}" class="form-control">
+                                </div>
+                                <div class="mb-3 col">
+                                    <label>Discount Price</label> <input type="number" readonly
+                                                                         th:value="${products.discountPrice}" class="form-control">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label>Status</label>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio"  th:checked="${products.status==true}"
+                                           value="true" name="status" id="flexRadioDefault1">
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                        Active </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" th:checked="${products.status==false}"
+                                           value="false" id="flexRadioDefault2"> <label
+                                        class="form-check-label" for="flexRadioDefault2">
+                                    Inactive </label>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="mb-3 col">
+                                    <label>Enter Stock</label> <input type="text" th:value="${products.stock}" name="stock"
+                                                                      class="form-control">
+                                </div>
+
+                                <div class="mb-3 col">
+                                    <label>Upload Image</label> <input type="file"  name="file"
+                                                                       class="form-control">
+                                </div>
+                                <div class="">
+                                    <img width="50px" height="50px" th:src="@{'/img/product_img/'+${products.image}}">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary col-md-12">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>
